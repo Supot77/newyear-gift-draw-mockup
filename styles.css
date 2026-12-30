@@ -285,3 +285,6 @@ body.is-stage-view.hud-hidden .view-switcher-wrap {
     opacity: 1 !important;
   }
 }
+
+/* Keep the participant flow focused; organizers can open #console directly. */
+body.is-register-view .view-switcher-wrap { display: none; }

@@ -233,6 +233,7 @@
       if (el) el.hidden = v !== view;
     });
     document.body.classList.toggle("is-stage-view", view === "stage");
+    document.body.classList.toggle("is-register-view", view === "register");
     document.body.classList.toggle("bg-dark-surface", view === "stage");
     document.body.classList.toggle("bg-light-surface", view !== "stage");
 
@@ -424,199 +425,60 @@
   function initRegisterView() {
     const numInput = $("reg-gift-number");
     const nameInput = $("reg-name");
-    const idInput = $("reg-student-id");
-    const noteInput = $("reg-note");
-    const confirmCheck = $("reg-confirm-check");
+    const groupInput = $("reg-group");
     const form = $("register-form");
-    const cancelEditBtn = $("reg-cancel-edit-btn");
-
-    // Check existing receipt in sessionStorage
-    const lastId = sessionStorage.getItem(SESSION_RECEIPT_KEY);
-    if (lastId && state.entries.some((e) => e.id === lastId)) {
-      showReceiptFor(lastId);
-    }
-
-    function updateGroupButtons() {
-      document.querySelectorAll(".reg-group-btn").forEach((btn) => {
-        const active = btn.dataset.group === selectedRegGroup;
-        btn.classList.toggle("border-primary", active);
-        btn.classList.toggle("bg-primary", active);
-        btn.classList.toggle("text-on-primary", active);
-        btn.classList.toggle("border-light-outline", !active);
-        btn.classList.toggle("bg-light-surface-card", !active);
-        btn.classList.toggle("text-light-on-surface-muted", !active);
-      });
-    }
-
-    document.querySelectorAll(".reg-group-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedRegGroup = btn.dataset.group;
-        updateGroupButtons();
-      });
-    });
-
-    function updateNumberFeedback() {
-      const padded = padNum(numInput.value);
-      const wrap = $("reg-num-feedback");
-      const icon = $("reg-num-feedback-icon");
-      const text = $("reg-num-feedback-text");
-
-      if (!padded) {
-        wrap.className = "inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted";
-        icon.textContent = "tag";
-        text.textContent = "กรอกเลข 1–3 หลักเพื่อตรวจสอบทันที";
-        return;
-      }
-
-      const dup = state.entries.find((e) => e.number === padded && e.id !== editingRegId);
-      if (dup) {
-        wrap.className = "inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container";
-        icon.textContent = "warning";
-        text.textContent = `หมายเลข #${padded} มีผู้ยืนยันแล้ว (ส่งซ้ำได้ ระบบจะแจ้งทีมงานตรวจ)`;
-      } else {
-        wrap.className = "inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container";
-        icon.textContent = "check_circle";
-        text.textContent = `หมายเลข #${padded} ว่าง พร้อมยืนยัน`;
-      }
-    }
-
-    numInput.addEventListener("input", () => {
-      numInput.value = numInput.value.replace(/\D/g, "").slice(0, 3);
-      updateNumberFeedback();
-    });
-
-    form.addEventListener("submit", (ev) => {
-      ev.preventDefault();
-      const errBox = $("reg-form-error");
-      const errText = $("reg-form-error-text");
-      const padded = padNum(numInput.value);
-      const name = nameInput.value.trim();
-
-      if (!padded) {
-        errText.textContent = "กรุณากรอกหมายเลขของขวัญ (1–3 หลัก)";
-        errBox.hidden = false;
-        numInput.focus();
-        return;
-      }
-      if (!name) {
-        errText.textContent = "กรุณากรอกชื่อ-นามสกุล หรือชื่อเล่น";
-        errBox.hidden = false;
-        nameInput.focus();
-        return;
-      }
-      if (!confirmCheck.checked) {
-        errText.textContent = "กรุณาติ๊กยืนยันว่าส่งมอบของขวัญที่จุดรับเรียบร้อยแล้ว";
-        errBox.hidden = false;
-        return;
-      }
-      errBox.hidden = true;
-
-      const isDup = state.entries.some((e) => e.number === padded && e.id !== editingRegId);
-      const timeStr = nowTimeStr();
-      let savedEntry;
-
-      if (editingRegId) {
-        savedEntry = state.entries.find((e) => e.id === editingRegId);
-        if (savedEntry) {
-          savedEntry.number = padded;
-          savedEntry.name = name;
-          savedEntry.studentId = idInput.value.trim();
-          savedEntry.group = selectedRegGroup;
-          savedEntry.note = noteInput.value.trim();
-          savedEntry.time = timeStr;
-          savedEntry.timestamp = Date.now();
-          if (savedEntry.status !== "drawn") {
-            savedEntry.status = isDup ? "duplicate" : "waiting";
-          }
-          savedEntry.isNew = true;
-        }
-        editingRegId = null;
-        cancelEditBtn.hidden = true;
-        $("reg-submit-label").textContent = "ยืนยันและส่งเข้าสู่ระบบสุ่ม";
-      } else {
-        savedEntry = {
-          id: "e-" + Date.now() + "-" + Math.floor(Math.random() * 100),
-          number: padded,
-          name,
-          studentId: idInput.value.trim(),
-          group: selectedRegGroup,
-          note: noteInput.value.trim(),
-          time: timeStr,
-          timestamp: Date.now(),
-          status: isDup ? "duplicate" : "waiting",
-          isNew: true,
-        };
-        state.entries.unshift(savedEntry);
-        state.unseenNewCount = (state.unseenNewCount || 0) + 1;
-      }
-
-      sessionStorage.setItem(SESSION_RECEIPT_KEY, savedEntry.id);
-      commitState("register");
-      showReceiptFor(savedEntry.id);
-      showToast(`ส่งหมายเลข #${padded} เข้าสู่ระบบสุ่มเรียบร้อย`, "success");
-    });
+    const feedback = $("reg-num-feedback-text");
 
     function showReceiptFor(entryId) {
       const entry = state.entries.find((e) => e.id === entryId);
       if (!entry) return;
-      $("receipt-number").textContent = "#" + entry.number;
+      $("receipt-number").textContent = entry.number;
       $("receipt-name").textContent = entry.name;
-      $("receipt-group").textContent = entry.group + (entry.note ? ` · ${entry.note}` : "");
-      $("receipt-time").textContent = `ส่งเมื่อ ${entry.time} น.`;
-      const pill = $("receipt-status-pill");
-      if (entry.status === "duplicate") {
-        pill.className = "inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm w-fit";
-        pill.textContent = "รอทีมงานตรวจสอบเลขซ้ำ";
-      } else if (entry.status === "drawn") {
-        pill.className = "inline-flex items-center gap-xs px-sm py-xs rounded-full bg-gold-container text-on-gold-container font-label text-label-sm w-fit";
-        pill.textContent = "ถูกสุ่มเรียกแล้ว";
-      } else {
-        pill.className = "inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm w-fit";
-        pill.textContent = "เข้าสู่ระบบสุ่มอัตโนมัติแล้ว";
-      }
+      $("receipt-group").textContent = entry.group || "";
+      form.hidden = true;
       $("reg-receipt-card").hidden = false;
+      window.scrollTo(0, 0);
     }
 
-    $("receipt-edit-btn").addEventListener("click", () => {
-      const lastId = sessionStorage.getItem(SESSION_RECEIPT_KEY);
-      const entry = state.entries.find((e) => e.id === lastId);
-      if (!entry) return;
-      editingRegId = entry.id;
-      numInput.value = entry.number;
-      nameInput.value = entry.name;
-      idInput.value = entry.studentId || "";
-      noteInput.value = entry.note || "";
-      selectedRegGroup = entry.group;
-      confirmCheck.checked = true;
-      updateGroupButtons();
-      updateNumberFeedback();
-      $("reg-submit-label").textContent = "บันทึกการแก้ไขข้อมูล";
-      cancelEditBtn.hidden = false;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    const lastId = sessionStorage.getItem(SESSION_RECEIPT_KEY);
+    if (lastId) showReceiptFor(lastId);
+
+    numInput.addEventListener("input", () => {
+      numInput.value = numInput.value.replace(/\D/g, "").slice(0, 3);
+      feedback.textContent = "รอสตาฟแจ้งหมายเลข แล้วกรอกที่นี่";
+      $("reg-form-error").hidden = true;
     });
 
-    $("receipt-new-btn").addEventListener("click", () => {
-      editingRegId = null;
-      numInput.value = "";
-      nameInput.value = "";
-      idInput.value = "";
-      noteInput.value = "";
-      confirmCheck.checked = false;
-      cancelEditBtn.hidden = true;
-      $("reg-submit-label").textContent = "ยืนยันและส่งเข้าสู่ระบบสุ่ม";
-      $("reg-receipt-card").hidden = true;
-      updateNumberFeedback();
-      numInput.focus();
-    });
-
-    cancelEditBtn.addEventListener("click", () => {
-      editingRegId = null;
-      cancelEditBtn.hidden = true;
-      $("reg-submit-label").textContent = "ยืนยันและส่งเข้าสู่ระบบสุ่ม";
-      numInput.value = "";
-      nameInput.value = "";
-      noteInput.value = "";
-      updateNumberFeedback();
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const padded = padNum(numInput.value);
+      const name = nameInput.value.trim();
+      const group = groupInput.value;
+      const errBox = $("reg-form-error");
+      const errText = $("reg-form-error-text");
+      if (!name || !group || !padded) {
+        errText.textContent = !name ? "กรุณากรอกชื่อเล่น" : !group ? "กรุณาเลือกชั้นปี / กลุ่ม" : "กรุณากรอกหมายเลขที่ได้รับจากสตาฟ";
+        errBox.hidden = false;
+        (!name ? nameInput : !group ? groupInput : numInput).focus();
+        return;
+      }
+      if (state.entries.some((e) => e.number === padded)) {
+        errText.textContent = "หมายเลขนี้มีผู้ลงทะเบียนแล้ว กรุณาตรวจสอบกับสตาฟ";
+        errBox.hidden = false;
+        numInput.focus();
+        return;
+      }
+      errBox.hidden = true;
+      const entry = {
+        id: "e-" + Date.now() + "-" + Math.floor(Math.random() * 100),
+        number: padded, name, studentId: "", group, note: "",
+        time: nowTimeStr(), timestamp: Date.now(), status: "waiting", isNew: true,
+      };
+      state.entries.unshift(entry);
+      state.unseenNewCount = (state.unseenNewCount || 0) + 1;
+      sessionStorage.setItem(SESSION_RECEIPT_KEY, entry.id);
+      commitState("register");
+      showReceiptFor(entry.id);
     });
   }
 

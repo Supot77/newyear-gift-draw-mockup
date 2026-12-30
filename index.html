@@ -104,185 +104,68 @@
   <!-- ========================================================= -->
   <div id="view-register" class="min-h-screen bg-light-surface py-lg px-lg pb-24" hidden>
     <div class="max-w-[420px] mx-auto flex flex-col gap-lg">
-      <!-- Minimal Header -->
-      <header class="flex items-center justify-between gap-md">
-        <div class="flex items-center gap-md">
-          <div class="w-10 h-10 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings:'FILL' 1;">redeem</span>
-          </div>
-          <div class="flex flex-col gap-xs">
-            <h1 class="font-headline text-headline-md text-light-on-surface" data-i18n="reg_title">
-              ยืนยันหมายเลขของขวัญ
-            </h1>
-            <div class="flex flex-wrap items-center gap-sm">
-              <span class="font-body text-body-md text-light-on-surface-muted" data-i18n="event_name">
-                งานเลี้ยงปีใหม่สาขา
-              </span>
-              <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
-                <span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
-                <span data-i18n="live_connected">เชื่อมต่อระบบสด</span>
-              </span>
-            </div>
-          </div>
+      <header class="flex items-center gap-md py-sm">
+        <div class="w-10 h-10 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">redeem</span>
         </div>
-
-        <!-- TH / EN Toggle -->
-        <div class="inline-flex items-center rounded-full bg-light-surface-card border border-light-outline-subtle p-xs shrink-0" role="group" aria-label="เลือกภาษา">
-          <button type="button" data-lang-btn="th" class="px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors">TH</button>
-          <button type="button" data-lang-btn="en" class="px-sm py-xs rounded-full text-light-on-surface-muted font-label text-label-sm transition-colors">EN</button>
+        <div>
+          <p class="font-label text-label-sm text-light-on-surface-muted">งานปีใหม่สาขาวิศวกรรมคอมพิวเตอร์</p>
+          <h1 class="font-headline text-headline-md text-light-on-surface">ลงทะเบียนของขวัญ</h1>
         </div>
       </header>
 
-      <main class="flex flex-col gap-lg">
-        <!-- Registration Form -->
+      <main>
         <form id="register-form" class="flex flex-col gap-lg" novalidate>
-          <!-- Prominent Numeric Input Card -->
-          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col items-center gap-md text-center shadow-sm">
-            <label for="reg-gift-number" class="font-title text-title-md text-light-on-surface" data-i18n="reg_num_label">
-              หมายเลขของขวัญของคุณ
-            </label>
-
-            <div class="w-full max-w-[200px]">
-              <input id="reg-gift-number" type="text" inputmode="numeric" maxlength="3" placeholder="042"
-                class="w-full text-center font-display text-display-lg-mobile tabular-nums text-light-on-surface bg-light-surface-subtle border-2 border-primary rounded-lg py-md px-lg focus:outline-none focus:ring-2 focus:ring-primary-container">
-            </div>
-
-            <div id="reg-num-feedback" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted">
-              <span class="material-symbols-outlined text-label-lg" id="reg-num-feedback-icon">tag</span>
-              <span class="font-label text-label-md" id="reg-num-feedback-text">กรอกเลข 1–3 หลักเพื่อตรวจสอบทันที</span>
-            </div>
-
-            <p class="font-body text-body-md text-light-on-surface-muted" data-i18n="reg_num_hint">
-              กรอกหมายเลขที่ได้รับจากจุดรับของขวัญ
-            </p>
-          </section>
-
-          <!-- Identity Verification Form Card -->
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">ส่งของขวัญให้สตาฟก่อน</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted mt-xs">สตาฟจะติดหมายเลขบนของขวัญและแจ้งเลขให้คุณ จากนั้นกรอกชื่อเล่น เลือกชั้นปี และกรอกหมายเลข</p>
+          </div>
           <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col gap-lg shadow-sm">
-            <!-- Name Input -->
-            <label class="flex flex-col gap-xs w-full">
-              <span class="font-label text-label-lg text-light-on-surface" data-i18n="reg_name_label">
-                ชื่อ-นามสกุล หรือ ชื่อเล่น
-              </span>
-              <input id="reg-name" type="text" placeholder="เช่น มิ้นต์ / สมชาย ใจดี" required
+            <label for="reg-name" class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">ชื่อเล่น</span>
+              <input id="reg-name" type="text" placeholder="เช่น มิ้นต์" autocomplete="nickname" required
                 class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-container">
             </label>
-
-            <!-- Student / Ref ID -->
-            <label class="flex flex-col gap-xs w-full">
-              <div class="flex items-center justify-between gap-sm">
-                <span class="font-label text-label-lg text-light-on-surface" data-i18n="reg_id_label">
-                  รหัสนักศึกษา / รหัสอ้างอิง
-                </span>
-                <span class="font-label text-label-sm px-sm py-xs rounded-sm bg-light-surface-subtle text-light-on-surface-muted" data-i18n="optional">
-                  ไม่บังคับ
-                </span>
-              </div>
-              <input id="reg-student-id" type="text" inputmode="numeric" placeholder="เช่น 66123456"
-                class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-muted tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container">
+            <label for="reg-group" class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">ชั้นปี / กลุ่ม</span>
+              <select id="reg-group" required class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg text-light-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value="">เลือกชั้นปี / กลุ่ม</option>
+                <option value="ปี 1">ปี 1</option>
+                <option value="ปี 2">ปี 2</option>
+                <option value="ปี 3">ปี 3</option>
+                <option value="ปี 4">ปี 4</option>
+                <option value="อาจารย์/บุคลากร">อาจารย์/บุคลากร</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
             </label>
-
-            <!-- Year / Group Segmented Pill Selector -->
-            <div class="flex flex-col gap-sm">
-              <span class="font-label text-label-lg text-light-on-surface" data-i18n="reg_group_label">
-                ชั้นปี / กลุ่ม
-              </span>
-              <div class="grid grid-cols-2 gap-sm" role="radiogroup" aria-label="ชั้นปีหรือกลุ่ม" id="reg-group-pills">
-                <button type="button" data-group="ปี 1" class="reg-group-btn min-h-[44px] px-md py-sm rounded-full border border-light-outline bg-light-surface-card text-light-on-surface-muted font-label text-label-lg hover:bg-light-surface-subtle transition-colors">ปี 1</button>
-                <button type="button" data-group="ปี 2" class="reg-group-btn min-h-[44px] px-md py-sm rounded-full border border-primary bg-primary text-on-primary font-label text-label-lg transition-colors">ปี 2</button>
-                <button type="button" data-group="ปี 3" class="reg-group-btn min-h-[44px] px-md py-sm rounded-full border border-light-outline bg-light-surface-card text-light-on-surface-muted font-label text-label-lg hover:bg-light-surface-subtle transition-colors">ปี 3</button>
-                <button type="button" data-group="อาจารย์/บุคลากร" class="reg-group-btn min-h-[44px] px-md py-sm rounded-full border border-light-outline bg-light-surface-card text-light-on-surface-muted font-label text-label-lg hover:bg-light-surface-subtle transition-colors">อาจารย์/บุคลากร</button>
-              </div>
+            <label for="reg-gift-number" class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">หมายเลขของคุณ</span>
+              <input id="reg-gift-number" type="text" inputmode="numeric" maxlength="3" placeholder="เช่น 042" autocomplete="off" aria-describedby="reg-num-feedback-text"
+                class="w-full text-center font-display text-display-lg-mobile tabular-nums text-light-on-surface bg-light-surface-subtle border-2 border-primary rounded-lg py-md px-lg focus:outline-none focus:ring-2 focus:ring-primary-container">
+            </label>
+            <div id="reg-num-feedback" class="font-body text-body-md text-light-on-surface-muted" aria-live="polite">
+              <span id="reg-num-feedback-text">รอสตาฟแจ้งหมายเลข แล้วกรอกที่นี่</span>
             </div>
-
-            <!-- Optional Note -->
-            <label class="flex flex-col gap-xs w-full">
-              <div class="flex items-center justify-between gap-sm">
-                <span class="font-label text-label-lg text-light-on-surface" data-i18n="reg_note_label">
-                  หมายเหตุเพิ่มเติม
-                </span>
-                <span class="font-label text-label-sm px-sm py-xs rounded-sm bg-light-surface-subtle text-light-on-surface-muted" data-i18n="optional">
-                  ไม่บังคับ
-                </span>
-              </div>
-              <input id="reg-note" type="text" placeholder="เช่น ของขวัญกล่องสีฟ้า ผูกโบว์ทอง"
-                class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-container">
-            </label>
           </section>
-
-          <!-- Confirmation Checkbox -->
-          <label class="flex items-center gap-md bg-light-surface-card border border-light-outline-subtle rounded-lg px-lg py-md cursor-pointer shadow-sm">
-            <input id="reg-confirm-check" type="checkbox" class="w-5 h-5 rounded-sm border-light-outline text-primary focus:ring-primary">
-            <span class="font-body text-body-md text-light-on-surface" data-i18n="reg_confirm_check">
-              ฉันได้ส่งมอบของขวัญที่จุดรับเรียบร้อยแล้ว
-            </span>
-          </label>
-
-          <!-- Error message area -->
-          <div id="reg-form-error" hidden class="flex items-center gap-sm px-lg py-md rounded-lg bg-error-container text-on-error-container font-label text-label-md">
-            <span class="material-symbols-outlined text-title-md">error</span>
+          <div id="reg-form-error" hidden role="alert" class="px-lg py-md rounded-lg bg-error-container text-on-error-container font-label text-label-md">
             <span id="reg-form-error-text"></span>
           </div>
-
-          <!-- Full-width Primary Blue CTA -->
-          <button id="reg-submit-btn" type="submit"
-            class="w-full min-h-[52px] inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary font-label text-title-md transition-opacity hover:opacity-95 active:scale-[0.99] shadow-md">
-            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings:'FILL' 1;">verified</span>
-            <span id="reg-submit-label" data-i18n="reg_submit">ยืนยันและส่งเข้าสู่ระบบสุ่ม</span>
+          <button id="reg-submit-btn" type="submit" class="w-full min-h-[52px] px-xl py-md rounded bg-primary text-on-primary font-label text-title-md shadow-md hover:opacity-95">
+            <span id="reg-submit-label">ยืนยันหมายเลข</span>
           </button>
-          <button id="reg-cancel-edit-btn" type="button" hidden
-            class="w-full py-sm rounded text-light-on-surface-muted font-label text-label-md hover:text-light-on-surface">
-            ยกเลิกการแก้ไข
-          </button>
+          <p class="text-center font-body text-body-md text-light-on-surface-muted">หากไม่แน่ใจ สอบถามสตาฟได้เลย</p>
         </form>
 
-        <!-- Receipt Card ("ยืนยันสำเร็จ") -->
-        <section id="reg-receipt-card" hidden aria-label="บัตรยืนยันสำเร็จ"
-          class="bg-light-surface-card border-2 border-success rounded-lg p-xl flex flex-col gap-md shadow-md toast-in">
-          <div class="flex items-center justify-between gap-md">
-            <div class="flex items-center gap-sm">
-              <span class="material-symbols-outlined text-headline-lg text-success" style="font-variation-settings:'FILL' 1;">check_circle</span>
-              <div class="flex flex-col">
-                <span class="font-title text-title-lg text-light-on-surface" data-i18n="reg_done_title">ยืนยันสำเร็จ</span>
-                <span id="receipt-time" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">ส่งเมื่อ --:-- น.</span>
-              </div>
-            </div>
-            <span id="receipt-number" class="font-headline text-headline-md px-md py-xs rounded-sm bg-primary-tint text-on-primary-container tabular-nums">#042</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-md pt-md border-t border-light-outline-subtle">
-            <div class="flex flex-col gap-xs">
-              <span id="receipt-name" class="font-title text-title-md text-light-on-surface"></span>
-              <span id="receipt-group" class="font-body text-body-md text-light-on-surface-muted"></span>
-              <span id="receipt-status-pill" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm w-fit">
-                เข้าสู่ระบบสุ่มอัตโนมัติแล้ว
-              </span>
-            </div>
-
-            <button id="receipt-edit-btn" type="button"
-              class="inline-flex items-center justify-center px-md py-sm rounded bg-light-surface-card text-light-on-surface border border-light-outline font-label text-label-md hover:bg-light-surface-subtle shrink-0">
-              แก้ไขข้อมูล
-            </button>
-          </div>
-
-          <div class="flex flex-wrap gap-sm pt-sm border-t border-light-outline-subtle">
-            <button id="receipt-new-btn" type="button"
-              class="flex-1 inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary-tint text-on-primary-container font-label text-label-md hover:opacity-90">
-              <span class="material-symbols-outlined text-title-md">add</span>
-              <span>ลงทะเบียนอีกหมายเลข</span>
-            </button>
-            <button type="button" data-goto="console"
-              class="flex-1 inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-dark-surface text-dark-on-surface font-label text-label-md hover:bg-dark-surface-card">
-              <span class="material-symbols-outlined text-title-md">dashboard</span>
-              <span>ดูในแผงควบคุม</span>
-            </button>
-          </div>
+        <section id="reg-receipt-card" hidden aria-live="polite" class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl text-center shadow-md">
+          <span class="material-symbols-outlined text-headline-lg text-success" aria-hidden="true">check_circle</span>
+          <h2 class="font-title text-title-lg text-light-on-surface mt-sm">ลงทะเบียนสำเร็จ</h2>
+          <p class="font-body text-body-md text-light-on-surface-muted mt-md">หมายเลขของคุณ</p>
+          <p id="receipt-number" class="font-display text-display-lg-mobile text-primary tabular-nums my-md" style="font-size: clamp(5rem, 25vw, 7rem); line-height: 1">042</p>
+          <p id="receipt-name" class="font-title text-title-md text-light-on-surface"></p>
+          <p id="receipt-group" class="font-body text-body-md text-light-on-surface-muted"></p>
+          <p class="font-body text-body-md text-light-on-surface-muted mt-md">จำหรือถ่ายภาพหมายเลขนี้ไว้<br>แล้วสนุกกับงานได้เลย!</p>
+          <p class="font-body text-body-md text-light-on-surface-muted mt-lg">ข้อมูลไม่ถูกต้อง? แจ้งสตาฟได้เลย</p>
         </section>
-
-        <!-- Helpful demo hint -->
-        <p class="text-center font-body text-body-md text-light-on-surface-muted">
-          ข้อมูลที่ส่งจากหน้านี้จะเชื่อมเข้าหน้า <strong>แผงควบคุม</strong> และ <strong>เวทีถ้วยอัคนี</strong> ทันที (แม้เปิดคนละแท็บ)
-        </p>
       </main>
     </div>
   </div>
@@ -791,6 +674,8 @@
               <option value="ปี 1">ปี 1</option>
               <option value="ปี 2">ปี 2</option>
               <option value="ปี 3">ปี 3</option>
+              <option value="ปี 4">ปี 4</option>
+              <option value="อื่น ๆ">อื่น ๆ</option>
               <option value="อาจารย์/บุคลากร">อาจารย์/บุคลากร</option>
             </select>
           </label>
